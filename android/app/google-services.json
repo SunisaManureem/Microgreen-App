@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "890682788689",
+    "firebase_url": "https://microgreen-iot-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "microgreen-iot",
+    "storage_bucket": "microgreen-iot.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:890682788689:android:0f5487bac6d68e7e52a170",
+        "android_client_info": {
+          "package_name": "com.example.microgreen_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAdNzQ7h_0eebcDQAPWoGCoS2_b-0P_1ug"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
