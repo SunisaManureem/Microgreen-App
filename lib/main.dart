@@ -315,6 +315,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
     );
 
     if (res.statusCode == 200) {
+
+       // 🔧 รีเซ็ต UI ทันที
+    setState(() {
+      growDay = 0;
+    });
       Future.delayed(const Duration(seconds: 2), _fetchAll);
     }
   }
