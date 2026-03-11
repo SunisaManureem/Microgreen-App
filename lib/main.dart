@@ -311,7 +311,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     final res = await http.put(
       uri,
       headers: {'Content-Type': 'application/json'},
-      body: '1',
+      body: jsonEncode(true),
     );
 
     if (res.statusCode == 200) {
