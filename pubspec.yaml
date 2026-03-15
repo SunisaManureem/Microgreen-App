@@ -18,6 +18,7 @@ dependencies:
   http: ^1.2.0
   path_provider: ^2.1.4
   path: ^1.9.0
+  flutter_local_notifications: ^17.2.1
   # <<< จบส่วนเพิ่ม
 
 dev_dependencies:

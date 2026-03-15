@@ -1,4 +1,5 @@
 {
     "cmake.sourceDirectory": "D:/FlutterProjects/microgreen_app/linux",
-    "idf.currentSetup": "C:\\Users\\user\\esp\\v5.5.1\\esp-idf"
+    "idf.currentSetup": "C:\\Users\\user\\esp\\v5.5.1\\esp-idf",
+    "java.configuration.updateBuildConfiguration": "interactive"
 }

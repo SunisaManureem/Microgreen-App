@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 // [จุดที่ 1] เพิ่ม import ไฟล์หน้ากล้อง
 import 'camera_screen.dart';
@@ -66,6 +67,7 @@ class DashboardScreen extends StatefulWidget {
 }
 
 class _DashboardScreenState extends State<DashboardScreen> {
+  late FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin;
   // ------------ Firebase -------------
   static const String _baseUrl =
       'https://microgreen-iot-c9bed-default-rtdb.asia-southeast1.firebasedatabase.app';
@@ -122,11 +124,71 @@ class _DashboardScreenState extends State<DashboardScreen> {
   String? _lastError;
 
   Timer? _pollTimer;
+  bool _harvestTomorrowNotified = false;
+
+  Future<void> _initNotification() async {
+
+  const AndroidInitializationSettings androidSettings =
+      AndroidInitializationSettings('@mipmap/ic_launcher');
+
+  const InitializationSettings settings =
+      InitializationSettings(android: androidSettings);
+
+  await flutterLocalNotificationsPlugin.initialize(settings);
+
+}
+Future<void> _showNotification(String title, String body) async {
+
+  const AndroidNotificationDetails androidDetails =
+      AndroidNotificationDetails(
+    'harvest_channel',
+    'Harvest Notification',
+    importance: Importance.max,
+    priority: Priority.high,
+  );
+
+  const NotificationDetails details =
+      NotificationDetails(android: androidDetails);
+
+  await flutterLocalNotificationsPlugin.show(
+    0,
+    title,
+    body,
+    details,
+  );
+
+}
+void _checkHarvestNotification() {
+
+  // Harvest Tomorrow → แจ้งครั้งเดียว
+  if (growDay == totalDays - 1 && !_harvestTomorrowNotified) {
+
+    _showNotification(
+      "Harvest Tomorrow 🌱",
+      "Layer $_selectedLayer microgreens will be ready to harvest tomorrow.",
+    );
+
+    _harvestTomorrowNotified = true;
+  }
+
+  // Ready to Harvest → แจ้งทุกครั้งที่เปิดแอป
+  if (growDay == totalDays) {
+
+    _showNotification(
+      "Ready to Harvest 🌱",
+      "Layer $_selectedLayer microgreens are ready to harvest!",
+    );
+
+  }
+
+}
 
   @override
-  void initState() {
-    super.initState();
-    _fetchAll();
+void initState() {
+  super.initState();
+  flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
+  _initNotification();
+  _fetchAll();
     _pollTimer = Timer.periodic(const Duration(seconds: 5), (_) {
       _fetchAll();
     });
@@ -278,6 +340,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     setState(() {
       _loading = false;
     });
+    _checkHarvestNotification();
   } catch (e) {
     if (!mounted) return;
     setState(() {
@@ -319,6 +382,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
        // 🔧 รีเซ็ต UI ทันที
     setState(() {
       growDay = 0;
+      _harvestTomorrowNotified = false;
     });
       Future.delayed(const Duration(seconds: 2), _fetchAll);
     }
