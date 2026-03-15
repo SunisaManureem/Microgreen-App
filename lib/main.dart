@@ -420,6 +420,23 @@ class _DashboardScreenState extends State<DashboardScreen> {
       'pump': newPump,
       'fan': newFan,
     });
+    String deviceName = '';
+    bool deviceState = false;
+
+    if (light != null) {
+      deviceName = 'Plant Grow Light';
+      deviceState = newLight;
+    }
+
+    if (pump != null) {
+      deviceName = 'Water Pump';
+      deviceState = newPump;
+    }
+
+    if (fan != null) {
+      deviceName = 'Ventilation Fan';
+      deviceState = newFan;
+    }
 
     try {
       final res = await http.put(
@@ -437,22 +454,22 @@ class _DashboardScreenState extends State<DashboardScreen> {
           _manualFan = newFan;
         });
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('อัปเดตคำสั่ง Manual แล้ว'),
-            duration: Duration(seconds: 1),
+          SnackBar(
+            content: Text('$deviceName ${deviceState ? "ON" : "OFF"}'),
+            duration: const Duration(seconds: 1),
           ),
         );
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('อัปเดต Manual ไม่สำเร็จ (HTTP ${res.statusCode})'),
+            content: Text('$deviceName update failed (HTTP ${res.statusCode})'),
           ),
         );
       }
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Error: $e')),
+        SnackBar(content: Text('$deviceName update failed')),
       );
     }
   }
